@@ -1,0 +1,23 @@
+# Override any Config field here. CLI flags take precedence over this file.
+out_dir: output
+img_w: 640
+img_h: 480
+source: synthetic            # synthetic | roboflow | scrape
+
+batch_size: 200             # base batch; the agent scales it by observed yield
+max_iterations: 25
+seed: 42
+
+phash_threshold: 4          # Hamming distance counted as a near-duplicate
+
+min_confidence: 0.55        # below -> rejected
+review_confidence: 0.80     # [min, review) -> needs_review (human-checked)
+min_plate_area: 300
+aspect_min: 1.6
+aspect_max: 8.0
+accept_needs_review: true
+
+val_frac: 0.15
+test_frac: 0.15
+
+simulate_detector_noise: 0.0   # 0 = perfect synthetic labels; >0 demos the gate
